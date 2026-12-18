@@ -14,8 +14,14 @@ export const TaskProvider = ({ children }) => {
 
     const [editableTask, setEditableTask] = useState(null)
     const [taskFilter, setTaskFilter] = useState("all")
+    const [categoryFilter, setCategoryFilter] = useState("all")
 
     return (
-        <TaskContext.Provider value={{ tasksList, setTasksList, editableTask, setEditableTask, taskFilter, setTaskFilter}}>{children}</TaskContext.Provider>
+        <TaskContext.Provider value={{ 
+            tasksList, setTasksList, 
+            editableTask, setEditableTask, 
+            taskFilter, setTaskFilter,
+            categoryFilter, setCategoryFilter 
+        }}>{children}</TaskContext.Provider>
     )
 }
