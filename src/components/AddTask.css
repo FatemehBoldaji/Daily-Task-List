@@ -20,22 +20,48 @@
   margin-left: auto;
 }
 
+/* استایل‌های جدید فرم */
 .add-task {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-top: 50px;
-  padding: 0 25px;
+  flex-direction: column;
+  margin-top: 30px; /* تنظیم فاصله از بالا */
+  padding: 0 20px;
   gap: 10px;
+}
+
+.add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.add-task-row-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.add-task-row-bottom {
+  display: flex;
+  gap: 10px;
+  width: 100%;
 }
 
 .add-task-input {
   padding: 7px;
   border-radius: 3px;
   border: 1px solid var(--btn-hover);
-  width: 55%;
   background-color: var(--bg-card);
   color: var(--task-text);
+  flex-grow: 1; /* باکس متن فضای باقی‌مانده را پر کند */
+  min-width: 0; /* جلوگیری از سرریز شدن */
+}
+
+.add-task-input.small {
+  width: 50%;
+  font-size: small;
 }
 
 input::placeholder {

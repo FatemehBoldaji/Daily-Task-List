@@ -8,21 +8,9 @@
 .task-items {
     align-items: flex-start;
     display: flex;
-    padding: 17px 0;
-    max-width: 80%;
-}
-
-.task-item-title {
-    color: var(--task-text);
-    font-family: sans-serif;
-    cursor: pointer;
-    transition: color 0.4s ease-in-out;
-    margin-left: 8px;
-    position: relative;
-    white-space: normal;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    max-width: 90%;
+    padding: 15px 0;
+    flex: 1; /* اجازه می‌دهد فضای لازم را بگیرد */
+    min-width: 0; /* بسیار مهم برای اینکه متن طولانی باکس را نشکند */
 }
 
 .task-item-checkbox {
@@ -30,8 +18,30 @@
     cursor: pointer;
     transform: scale(1.2);
     accent-color: var(--accent-box);
+    margin-top: 4px; /* هم‌تراز شدن با خط اول متن */
 }
 
+.task-content {
+    display: flex;
+    flex-direction: column;
+    margin-left: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-item-title {
+    color: var(--task-text);
+    font-family: sans-serif;
+    cursor: pointer;
+    transition: color 0.4s ease-in-out;
+    position: relative;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+/* برگرداندن خط روی متن تیک خورده */
 .task-item-title::after {
     content: "";
     position: absolute;
@@ -45,11 +55,11 @@
     transition: transform 0.4s ease-out;
 }
 
-.task-item-checkbox:checked+.task-item-title {
+.task-item-checkbox:checked ~ .task-content .task-item-title {
     color: var(--text-muted);
 }
 
-.task-item-checkbox:checked+.task-item-title::after {
+.task-item-checkbox:checked ~ .task-content .task-item-title::after {
     transform: scaleX(1);
 }
 
@@ -57,8 +67,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0px 23px;
+    margin: 0px 20px;
     transition: background 0.3s ease;
+    border-top: 1px solid var(--item-hover);
 }
 
 .container:hover {
@@ -72,6 +83,10 @@
 .task-icons {
     opacity: 0;
     transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* جلوگیری از فشرده شدن آیکون‌ها */
+    margin-left: 10px;
 }
 
 .delete-icon,
@@ -88,4 +103,27 @@
 
 .edit-icon:hover {
     color: var(--edit-hover);
+}
+
+/* استایل‌های تاریخ و دسته‌بندی */
+.task-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.7em;
+    color: var(--text-muted);
+    font-family: sans-serif;
+    margin-top: 5px;
+    flex-wrap: wrap;
+}
+
+.task-deadline.overdue {
+    color: var(--delete-hover);
+    font-weight: bold;
+}
+
+.task-category {
+    background-color: var(--item-hover);
+    padding: 1px 6px;
+    border-radius: 10px;
+    color: var(--text-main);
 }
